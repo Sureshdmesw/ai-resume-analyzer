@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary:   #0B0B0B;
+  --bg-surface:   #111111;
+  --bg-elevated:  #1A1A1A;
+  --bg-panel:     #151515;
+  --silver:       #C0C0C0;
+  --platinum:     #E5E5E5;
+  --steelblue:    #6E7B8B;
+  --titanium:     #2B2B2B;
+  --text-primary: #FFFFFF;
+  --text-secondary: #C0C0C0;
+  --text-muted:   #6E7B8B;
+  --border:       rgba(255,255,255,0.07);
+  --border-silver: rgba(192,192,192,0.15);
+  --success:      #7A9E7E;
+  --warning:      #A89060;
+  --error:        #9E5A5A;
+  --accent:       #C0C0C0;
+  --accent2:      #E5E5E5;
+}
+
+.light {
+  --bg-primary:   #F0F0F0;
+  --bg-surface:   #FAFAFA;
+  --bg-elevated:  #EBEBEB;
+  --bg-panel:     #F5F5F5;
+  --text-primary: #0B0B0B;
+  --text-secondary: #2B2B2B;
+  --text-muted:   #6E7B8B;
+  --border:       rgba(0,0,0,0.08);
+  --border-silver: rgba(0,0,0,0.12);
+  --success:      #3A6B3E;
+  --warning:      #7A6030;
+  --error:        #7A2A2A;
+  --accent:       #2B2B2B;
+  --accent2:      #0B0B0B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--titanium); border-radius: 2px; }
+
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-elevated) 50%, var(--bg-surface) 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.8s infinite;
+  border-radius: 10px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeInUp 0.35s ease forwards; }
+
+.card-hover {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  border-color: rgba(192,192,192,0.18) !important;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+.pulse-dot { animation: pulse-dot 2s ease infinite; }
